@@ -1,5 +1,12 @@
 # Line endings.
 #
+# Everything text is stored and checked out as LF. The shipped files are
+# already uniformly LF in git, and both workflows build on ubuntu-latest, so
+# the zip is LF today. This keeps it that way even if someone commits from a
+# machine without core.autocrlf: CRLF or mixed endings in shipped code is a
+# Plugin Check error (Internal.LineEndings.Mixed) and a review rejection.
+* text=auto eol=lf
+
 # core.autocrlf checks text files out as CRLF on Windows. That is fine for most
 # of the repo, but the blueprint is *generated* from the files below and then
 # committed, so a CRLF checkout would make tools/build-blueprint.py produce a
