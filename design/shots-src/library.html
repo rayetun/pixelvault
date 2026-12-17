@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelVault — Workspace design prototype</title>
+
+<!-- The plugin's own, unmodified block stylesheet -->
+<link rel="stylesheet" href="../../public/css/rayetun-medianest-doclib.css">
+<!-- The demo site's design system -->
+<link rel="stylesheet" href="../../tools/demo-site/pixelvault-demo/assets/site.css">
+<style>
+  /* Prototype only: the real site gets these from the theme / webfonts. */
+</style>
+
+<style>#organise, #pro, #pricing{display:none !important}.pvd-hero{display:none !important}.pvd-mobnav{display:none !important}</style>
+</head>
+<body class="pvd">
+
+<!-- ════════════════════════════════════════════════════════ header ═══ -->
+<header class="pvd-head">
+  <div class="pvd-head__in">
+    <a class="pvd-brand" href="#top">
+      <img src="../../tools/demo-site/pixelvault-demo/assets/logo.svg" width="28" height="28" alt="" decoding="async">
+      PixelVault
+    </a>
+
+    <div class="pvd-path" aria-hidden="true">
+      <span class="pvd-path__sep">pixelvault.rayetun.com</span>
+      <span class="pvd-path__sep">/</span><b>workspace</b>
+      <span class="pvd-path__sep">/</span><b>overview</b>
+    </div>
+
+    <nav class="pvd-head__nav" aria-label="Site">
+      <a href="#library">Library</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#pro">Pro</a>
+      <a href="#docs">Docs</a>
+      <a href="#blog">Blog</a>
+    </nav>
+
+    <a class="pvd-btn pvd-btn--primary pvd-btn--sm" href="#">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg>
+      Get it free
+    </a>
+  </div>
+  <div class="pvd-stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<!-- Mobile section nav (replaces the rail under 1100px) -->
+<nav class="pvd-mobnav" aria-label="Sections">
+  <ul>
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#library">Document Library</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#organise">Organising</a></li>
+    <li><a href="#content">Content folders</a></li>
+    <li><a href="#pro">Pro</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+</nav>
+
+<div class="pvd-shell" id="top">
+
+  <!-- ══════════════════════════════════════════════════════ rail ═══ -->
+  <aside class="pvd-rail" aria-label="Sections">
+
+    <p class="pvd-rail__label">Workspace <span class="pvd-count">5</span></p>
+    <ul class="pvd-tree">
+      <li><a href="#top" aria-current="true"><span class="pvd-chip"></span><span class="pvd-tree__name">Overview</span></a></li>
+      <li><a href="#library"><span class="pvd-chip"></span><span class="pvd-tree__name">Document Library</span><span class="pvd-count">12</span></a></li>
+      <li><a href="#gallery"><span class="pvd-chip"></span><span class="pvd-tree__name">Gallery</span><span class="pvd-count">9</span></a></li>
+      <li><a href="#organise"><span class="pvd-chip"></span><span class="pvd-tree__name">Organising media</span><span class="pvd-count">11</span></a></li>
+      <li><a href="#content"><span class="pvd-chip"></span><span class="pvd-tree__name">Content folders</span><span class="pvd-count">4</span></a></li>
+    </ul>
+
+    <p class="pvd-rail__label">PixelVault Pro <span class="pvd-count">8</span></p>
+    <ul class="pvd-tree pvd-tree--pro">
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Download cart</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Curated library</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Metadata search</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Client portal</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Access requests</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">QR share</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Credits &amp; rights</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+      <li><a href="#pro"><span class="pvd-chip"></span><span class="pvd-tree__name">Alt-text editor</span>
+        <svg class="pvd-lock" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V9a1 1 0 011-1h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></a></li>
+    </ul>
+
+    <p class="pvd-rail__label">Learn</p>
+    <ul class="pvd-tree">
+      <li><a href="#docs"><span class="pvd-chip"></span><span class="pvd-tree__name">Documentation</span><span class="pvd-count">20</span></a></li>
+      <li><a href="#blog"><span class="pvd-chip"></span><span class="pvd-tree__name">Articles</span><span class="pvd-count">4</span></a></li>
+    </ul>
+
+    <div class="pvd-rail__foot">
+      <a class="pvd-btn pvd-btn--primary pvd-btn--sm" href="#" style="width:100%">Download free</a>
+    </div>
+  </aside>
+
+  <!-- ══════════════════════════════════════════════════════ pane ═══ -->
+  <main class="pvd-pane">
+
+    <!-- ───────────────────────────────────────────────── hero ─── -->
+    <section class="pvd-hero">
+      <h1>Folders for your WordPress media. <em>Nothing moves.</em></h1>
+
+      <p class="pvd-hero__lede">
+        PixelVault files media, posts and pages into nested, colour-coded folders — then
+        publishes any folder as a browsable, downloadable library. The folders are virtual:
+        no file moves on disk and no URL ever changes.
+      </p>
+
+      <div class="pvd-cta-row">
+        <a class="pvd-btn pvd-btn--primary" href="#">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg>
+          Get PixelVault free
+        </a>
+        <a class="pvd-btn pvd-btn--ghost" href="#pro">See what Pro adds</a>
+      </div>
+
+      <p class="pvd-fineprint">Free on WordPress.org · no account, no trial timer, no feature switched off after a week.</p>
+
+      <div class="pvd-stats">
+        <div class="pvd-stat"><span class="pvd-stat__n">10,000</span><span class="pvd-stat__l">files in our load test</span></div>
+        <div class="pvd-stat"><span class="pvd-stat__n">0</span><span class="pvd-stat__l">files moved on disk</span></div>
+        <div class="pvd-stat"><span class="pvd-stat__n">6</span><span class="pvd-stat__l">plugins you can import from</span></div>
+        <div class="pvd-stat"><span class="pvd-stat__n">2&nbsp;+&nbsp;8</span><span class="pvd-stat__l">blocks, free + Pro</span></div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────── live document library ─── -->
+    <section class="pvd-sec pvd-sec--flush" id="library">
+      <div class="pvd-sec__in">
+        <p class="pvd-crumb"><span>workspace</span> <span>/</span> <b>document-library</b></p>
+        <h2 class="pvd-h2">Publish a folder. Visitors browse it.</h2>
+        <p class="pvd-lede">
+          This is the free Document Library block, running on this page with real files.
+          Folder tree, breadcrumb, search, pagination, per-file download and a Download-all ZIP.
+        </p>
+        <p class="pvd-try">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 12H9v-2h2v2zm0-3H9V6h2v5z"/></svg>
+          <span>Try it: open <b>Brand assets</b>, then search for <b>logo</b>.</span>
+        </p>
+
+        <div class="pvd-win">
+          <div class="pvd-win__bar">
+            <span class="pvd-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pvd-win__path">pixelvault.rayetun.com/document-library/ — Cards preset, 3 columns</span>
+            <span class="pvd-win__tag">Free block</span>
+          </div>
+          <div class="pvd-win__body">
+
+            <!-- ── the plugin's real block markup, unmodified ── -->
+            <div class="pv-doclib pv-doclib--cards pv-layout-grid pv-doclib--framed" style="--pv-cols:3;--pv-accent:#4f46e5">
+              <aside class="pv-doclib__sidebar" role="tree" aria-label="Folders">
+                <ul class="pv-doclib__tree" role="group">
+                  <li class="pv-doclib__tree-item" role="treeitem" aria-expanded="true" aria-current="true">
+                    <button type="button" class="pv-doclib__tree-toggle" aria-label="Expand or collapse folder"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg></button>
+                    <button type="button" class="pv-doclib__tree-btn is-active" data-folder="1"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Brand assets</span><span class="pv-doclib__tree-count">6</span></button>
+                    <ul class="pv-doclib__tree" role="group">
+                      <li class="pv-doclib__tree-item" role="treeitem"><button type="button" class="pv-doclib__tree-btn" data-folder="2"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Logos</span><span class="pv-doclib__tree-count">4</span></button></li>
+                      <li class="pv-doclib__tree-item" role="treeitem"><button type="button" class="pv-doclib__tree-btn" data-folder="3"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Typography</span><span class="pv-doclib__tree-count">2</span></button></li>
+                    </ul>
+                  </li>
+                  <li class="pv-doclib__tree-item" role="treeitem"><button type="button" class="pv-doclib__tree-btn" data-folder="4"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Press kit</span><span class="pv-doclib__tree-count">5</span></button></li>
+                  <li class="pv-doclib__tree-item" role="treeitem"><button type="button" class="pv-doclib__tree-btn" data-folder="5"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Product photos</span><span class="pv-doclib__tree-count">9</span></button></li>
+                  <li class="pv-doclib__tree-item" role="treeitem"><button type="button" class="pv-doclib__tree-btn" data-folder="6"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__tree-name">Specifications</span><span class="pv-doclib__tree-count">3</span></button></li>
+                </ul>
+              </aside>
+
+              <div class="pv-doclib__main">
+                <div class="pv-doclib__header">
+                  <nav class="pv-doclib__breadcrumb" aria-label="Breadcrumb">
+                    <span class="pv-doclib__crumb is-current" aria-current="page">Brand assets</span>
+                  </nav>
+                  <button type="button" class="pv-doclib__download-all"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg><span>Download all</span></button>
+                </div>
+
+                <div class="pv-doclib__toolbar">
+                  <input type="search" class="pv-doclib__search" placeholder="Search files…" aria-label="Search files">
+                  <label class="pv-doclib__perpage"><span class="pv-doclib__perpage-label">Show</span>
+                    <select class="pv-doclib__perpage-select" aria-label="Items per page"><option>12</option><option>24</option></select>
+                  </label>
+                  <div class="pv-doclib__layout-toggle" role="group" aria-label="Layout">
+                    <button type="button" class="pv-doclib__layout-btn is-active" data-layout="grid" aria-label="Grid view"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h6v6H3V3zm8 0h6v6h-6V3zM3 11h6v6H3v-6zm8 0h6v6h-6v-6z"/></svg></button>
+                    <button type="button" class="pv-doclib__layout-btn" data-layout="list" aria-label="List view"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 4h12v3H4V4zm0 5h12v3H4V9zm0 5h12v3H4v-3z"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="pv-doclib__subfolders">
+                  <button type="button" class="pv-doclib__subfolder" data-folder="2"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__subfolder-name">Logos</span><span class="pv-doclib__subfolder-count">4</span></button>
+                  <button type="button" class="pv-doclib__subfolder" data-folder="3"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg><span class="pv-doclib__subfolder-name">Typography</span><span class="pv-doclib__subfolder-count">2</span></button>
+                </div>
+
+                <div class="pv-doclib__files-wrap" aria-live="polite">
+                  <ul class="pv-doclib__files" role="list">
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><text x="8.5" y="17" font-size="6" fill="currentColor" stroke="none">PDF</text></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Brand guidelines 2026</span></span><span class="pv-doclib__file-size">412 KB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Wordmark on light</span></span><span class="pv-doclib__file-size">86 KB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Wordmark on dark</span></span><span class="pv-doclib__file-size">91 KB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M12 7v2M12 11v2M12 15v2"/></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Logo pack (SVG + PNG)</span></span><span class="pv-doclib__file-size">1.2 MB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 12h6M9 15h6M9 9h3"/></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Tone of voice notes</span></span><span class="pv-doclib__file-size">48 KB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                    <li class="pv-doclib__file" role="listitem"><span class="pv-doclib__file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/></svg></span><span class="pv-doclib__file-main"><span class="pv-doclib__file-name">Icon grid reference</span></span><span class="pv-doclib__file-size">64 KB</span><a class="pv-doclib__file-dl" href="#" download aria-label="Download"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 14a1 1 0 011 1v1h12v-1a1 1 0 112 0v1a2 2 0 01-2 2H4a2 2 0 01-2-2v-1a1 1 0 011-1z"/><path d="M9 3a1 1 0 112 0v7.6l2.3-2.3a1 1 0 011.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 011.4-1.4L9 10.6V3z"/></svg></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- ── end real block markup ── -->
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────── what you get, free ─── -->
+    <section class="pvd-sec pvd-sec--tint" id="organise">
+      <div class="pvd-sec__in">
+        <p class="pvd-crumb"><span>workspace</span> <span>/</span> <b>organising-media</b></p>
+        <h2 class="pvd-h2">The part your visitors never see.</h2>
+        <p class="pvd-lede">
+          Most of PixelVault lives in wp-admin, where you actually work. All of this is free.
+        </p>
+
+        <div class="pvd-grid">
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 012-2h4l2 2h6a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg></span>
+            <h3 class="pvd-h3">Unlimited nested folders</h3>
+            <p>No depth limit, no folder cap. Drag to reorder, drop files in, press <b>n</b> for a new folder.</p>
+          </div>
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 3a5 5 0 110 10 5 5 0 010-10z"/></svg></span>
+            <h3 class="pvd-h3">Storage analytics</h3>
+            <p>Total size, file-type breakdown, your ten largest files and per-folder distribution.</p>
+          </div>
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4h14v2H3V4zm0 5h14v2H3V9zm0 5h9v2H3v-2z"/></svg></span>
+            <h3 class="pvd-h3">Bulk alt-text editor</h3>
+            <p>Fix every image missing alt text in one screen, instead of opening them one at a time.</p>
+          </div>
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h12v4H4V3zm0 6h12v8H4V9z"/></svg></span>
+            <h3 class="pvd-h3">Import from six plugins</h3>
+            <p>FileBird, Real Media Library, WP Media Folder, Enhanced Media Library, HappyFiles and Wicked Folders. The original data is never touched.</p>
+          </div>
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2l7 4v8l-7 4-7-4V6l7-4z"/></svg></span>
+            <h3 class="pvd-h3">Media replace &amp; usage map</h3>
+            <p>Swap a file keeping its URL and ID, and see every post or page that references it first.</p>
+          </div>
+          <div class="pvd-card">
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1v8H5V8h1zm2 0h4V6a2 2 0 10-4 0v2z"/></svg></span>
+            <h3 class="pvd-h3">Locking &amp; role permissions</h3>
+            <p>Lock a folder against accidental changes, and choose which roles may create, edit or delete.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────────── pro ─── -->
+    <section class="pvd-sec" id="pro">
+      <div class="pvd-sec__in">
+        <p class="pvd-crumb"><span>workspace</span> <span>/</span> <b>pixelvault-pro</b></p>
+        <h2 class="pvd-h2">PixelVault Pro, running live on this page.</h2>
+        <p class="pvd-lede">
+          Pro never takes anything away from the free plugin — it adds a metadata store, access
+          control and eight more front-end blocks. Every Pro block below is really running here,
+          not a screenshot. Use them before you decide.
+        </p>
+        <p class="pvd-try">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 12H9v-2h2v2zm0-3H9V6h2v5z"/></svg>
+          <span>Try it: tick two files below and download them as one ZIP.</span>
+        </p>
+
+        <div class="pvd-win">
+          <div class="pvd-win__bar">
+            <span class="pvd-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="pvd-win__path">pixelvault.rayetun.com/pro/ — Multi-Select Download Cart</span>
+            <span class="pvd-win__tag pvd-win__tag--pro">Pro block</span>
+          </div>
+          <div class="pvd-win__body--pad pvd-win__body">
+            <p style="margin:0;color:var(--pvd-faint);font-family:var(--pvd-mono);font-size:13px">
+              [ the real Pro Download Cart block renders here on the live site ]
+            </p>
+          </div>
+        </div>
+
+        <div class="pvd-grid" style="margin-top:26px">
+          <div class="pvd-card pvd-card--pro">
+            <span class="pvd-pro-tag">Pro</span>
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4h2l2 9h8l2-6H6"/></svg></span>
+            <h3 class="pvd-h3">Metadata store</h3>
+            <p>Photographer, credit, licence, source, campaign and expiry on every asset — filterable and searchable in the Media Library, with CSV import and export.</p>
+          </div>
+          <div class="pvd-card pvd-card--pro">
+            <span class="pvd-pro-tag">Pro</span>
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 8V6a4 4 0 118 0v2h1v8H5V8h1z"/></svg></span>
+            <h3 class="pvd-h3">Access &amp; share links</h3>
+            <p>Make a folder public, login-only, private or password-protected. Issue expiring share links, capture an email before download, and hand clients a white-label portal.</p>
+          </div>
+          <div class="pvd-card pvd-card--pro">
+            <span class="pvd-pro-tag">Pro</span>
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 3h6v6H3V3zm8 0h6v6h-6V3zM3 11h6v6H3v-6zm8 0h6v6h-6v-6z"/></svg></span>
+            <h3 class="pvd-h3">Eight front-end blocks</h3>
+            <p>Download cart, curated multi-folder library, metadata search, client portal, access requests, QR share, credits &amp; rights badge and a front-end alt-text editor.</p>
+          </div>
+          <div class="pvd-card pvd-card--pro">
+            <span class="pvd-pro-tag">Pro</span>
+            <span class="pvd-card__ico"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 16h2V8H3v8zm6 0h2V4H9v12zm6 0h2v-6h-2v6z"/></svg></span>
+            <h3 class="pvd-h3">Rules, Woo &amp; audit log</h3>
+            <p>Auto-file uploads by name, type, size or uploader; mirror your WooCommerce categories into folders; and keep an audit trail with download analytics.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────────────────────────────────────────── pricing ─── -->
+    <section class="pvd-sec pvd-sec--wash" id="pricing">
+      <div class="pvd-sec__in">
+        <p class="pvd-crumb"><span>workspace</span> <span>/</span> <b>pricing</b></p>
+        <h2 class="pvd-h2">Free stays free. Pro is one yearly licence.</h2>
+        <p class="pvd-lede">
+          Everything on the free plugin stays free forever — Pro only ever adds. Seven-day
+          money-back guarantee, no questions asked.
+        </p>
+
+        <div class="pvd-plans">
+          <div class="pvd-plan">
+            <span class="pvd-plan__tier">Free</span>
+            <p class="pvd-plan__price">$0<small> / forever</small></p>
+            <p class="pvd-plan__note">Folders, Document Library, Gallery, analytics, importers, alt-text editor, media replace.</p>
+            <a class="pvd-btn pvd-btn--ghost" href="#">Get it on WordPress.org</a>
+          </div>
+          <div class="pvd-plan pvd-plan--best">
+            <span class="pvd-plan__tier">Pro · single site</span>
+            <p class="pvd-plan__price">$29.99<small> / year</small></p>
+            <p class="pvd-plan__note">Everything free, plus the metadata store, access control, share links and all eight Pro blocks.</p>
+            <a class="pvd-btn pvd-btn--pro" href="https://checkout.freemius.com/plugin/39343/?licenses=1">Get Pro</a>
+          </div>
+          <div class="pvd-plan">
+            <span class="pvd-plan__tier">Pro · 5 sites</span>
+            <p class="pvd-plan__price">$99.99<small> / year</small></p>
+            <p class="pvd-plan__note">For freelancers and small studios running a handful of client sites.</p>
+            <a class="pvd-btn pvd-btn--ghost" href="https://checkout.freemius.com/plugin/39343/?licenses=5">Choose 5 sites</a>
+          </div>
+          <div class="pvd-plan">
+            <span class="pvd-plan__tier">Pro · 20 sites</span>
+            <p class="pvd-plan__price">$299.99<small> / year</small></p>
+            <p class="pvd-plan__note">Agency licence. White-label client portal included.</p>
+            <a class="pvd-btn pvd-btn--ghost" href="https://checkout.freemius.com/plugin/39343/?licenses=20">Choose 20 sites</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ footer ═══ -->
+<footer class="pvd-foot">
+  <div class="pvd-foot__in">
+    <div class="pvd-foot__top">
+      <div>
+        <p class="pvd-foot__brand">
+          <img src="../../tools/demo-site/pixelvault-demo/assets/logo.svg" width="28" height="28" alt="" decoding="async">
+          PixelVault
+        </p>
+        <p class="pvd-foot__pitch">Media library folders, a document library and a file manager for WordPress. Free and open source.</p>
+      </div>
+      <div><h4>Plugin</h4><ul><li><a href="#">WordPress.org</a></li><li><a href="#">Live Preview</a></li><li><a href="#">Changelog</a></li><li><a href="#">Support forum</a></li></ul></div>
+      <div><h4>Pro</h4><ul><li><a href="#pricing">Pricing</a></li><li><a href="#pro">What Pro adds</a></li><li><a href="#">Manage licence</a></li></ul></div>
+      <div><h4>Learn</h4><ul><li><a href="#docs">Documentation</a></li><li><a href="#blog">Articles</a></li><li><a href="#">Hooks &amp; REST API</a></li></ul></div>
+    </div>
+
+    <div class="pvd-foot__studio">
+      <p><b style="color:#e6eaf5">Made by RayEtun.</b> An independent studio building accessible, privacy-respecting WordPress plugins.</p>
+      <a class="pvd-btn pvd-btn--sm pvd-btn--onDark" href="#">Visit rayetun.com</a>
+      <a class="pvd-btn pvd-btn--sm pvd-btn--onDark" href="#">All plugins</a>
+    </div>
+
+    <p class="pvd-foot__note">
+      <span>The organisations, files and names in this demo are fictional samples.</span>
+      <span class="pvd-mono">GPL-2.0-or-later</span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

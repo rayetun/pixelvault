@@ -1,0 +1,75 @@
+/* Print stylesheet for the Harborline sample PDFs.
+   Printed by headless Chrome at A4. Same brand tokens as the gallery art. */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+	--harbor: #0f3d3e;
+	--teal: #1b6b63;
+	--sand: #e8dcc8;
+	--cream: #f5f1e8;
+	--burnt: #c2571f;
+	--ink: #14201f;
+	--muted: #5c6b69;
+	--line: #d9d2c4;
+	--sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+	--serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+body { font-family: var(--sans); color: var(--ink); font-size: 11pt; line-height: 1.6; }
+
+.page {
+	width: 210mm;
+	height: 297mm;
+	padding: 24mm 22mm;
+	position: relative;
+	page-break-after: always;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+}
+.page:last-child { page-break-after: auto; }
+
+.page--cover { background: var(--harbor); color: var(--cream); justify-content: space-between; }
+.page--cover h1 { font-family: var(--serif); font-size: 40pt; line-height: 1.05; letter-spacing: -.02em; }
+.page--cover .meta { font-family: var(--mono); font-size: 9pt; letter-spacing: .2em; text-transform: uppercase; opacity: .72; }
+
+.brandline { display: flex; align-items: center; gap: 9mm; }
+.brandline svg { width: 16mm; height: 16mm; }
+.brandline b { font-family: var(--serif); font-size: 20pt; font-weight: 400; }
+
+.rule { height: 3px; background: var(--burnt); width: 28mm; margin: 6mm 0; }
+
+h2 { font-family: var(--serif); font-size: 22pt; letter-spacing: -.01em; margin-bottom: 3mm; }
+h3 { font-size: 11pt; letter-spacing: .14em; text-transform: uppercase; color: var(--burnt); margin: 9mm 0 3mm; font-family: var(--mono); }
+p { margin-bottom: 4mm; max-width: 62em; }
+p.lede { font-size: 13pt; color: var(--muted); }
+
+ul { margin: 0 0 5mm 5mm; }
+li { margin-bottom: 2mm; }
+
+table { width: 100%; border-collapse: collapse; margin: 4mm 0 6mm; font-size: 10pt; }
+th, td { text-align: left; padding: 3mm 2mm; border-bottom: 1px solid var(--line); }
+th { font-family: var(--mono); font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+td.n { font-family: var(--mono); }
+
+.chips { display: flex; gap: 4mm; margin: 4mm 0 8mm; }
+.chip { flex: 1; border-radius: 3mm; padding: 6mm 5mm; color: var(--cream); }
+.chip b { display: block; font-size: 11pt; }
+.chip span { font-family: var(--mono); font-size: 9pt; opacity: .8; }
+
+.foot {
+	margin-top: auto;
+	padding-top: 6mm;
+	border-top: 1px solid var(--line);
+	display: flex;
+	justify-content: space-between;
+	font-family: var(--mono);
+	font-size: 8.5pt;
+	color: var(--muted);
+}
+
+.note { background: var(--cream); border-left: 3px solid var(--burnt); padding: 5mm 6mm; margin: 5mm 0; font-size: 10pt; }

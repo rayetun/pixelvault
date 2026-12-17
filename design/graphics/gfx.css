@@ -1,0 +1,118 @@
+/* Article hero + social card artwork for the PixelVault demo site.
+   Rendered by headless Chrome at 1600x900 (16:9) and 1600x840 (OG).
+   Same tokens as the site, so the art and the page are one system. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+	--ink: #0b1020;
+	--ink-2: #1e2740;
+	--muted: #5b6478;
+	--faint: #8a93a8;
+	--line: #e4e7f0;
+	--bg: #fff;
+	--bg-2: #f7f8fc;
+	--brand: #4f46e5;
+	--brand-2: #6d28d9;
+	--brand-wash: #eef0fe;
+	--c1: #3b82f6; --c2: #22d3ee; --c3: #10b981; --c4: #f59e0b;
+	--c5: #f43f5e; --c6: #8b5cf6; --c7: #f97316;
+	--sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+	--mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "Consolas", monospace;
+}
+
+body {
+	width: 1600px;
+	height: 900px;
+	font-family: var(--sans);
+	color: var(--ink);
+	background: var(--bg);
+	overflow: hidden;
+	position: relative;
+	-webkit-font-smoothing: antialiased;
+}
+
+body.og { height: 840px; }
+
+/* The seven-colour signature stripe, top edge. */
+.stripe { position: absolute; inset: 0 0 auto; height: 10px; display: flex; z-index: 5; }
+.stripe i { flex: 1; }
+.stripe i:nth-child(1) { background: var(--brand); }
+.stripe i:nth-child(2) { background: var(--c2); }
+.stripe i:nth-child(3) { background: var(--c3); }
+.stripe i:nth-child(4) { background: var(--c4); }
+.stripe i:nth-child(5) { background: var(--c5); }
+.stripe i:nth-child(6) { background: var(--c6); }
+.stripe i:nth-child(7) { background: var(--c7); }
+
+/* Faint grid, so the field is never dead white. */
+.grid {
+	position: absolute; inset: 0;
+	background-image:
+		linear-gradient(var(--line) 1px, transparent 1px),
+		linear-gradient(90deg, var(--line) 1px, transparent 1px);
+	background-size: 64px 64px;
+	opacity: .5;
+	mask-image: radial-gradient(120% 100% at 76% 44%, #000 20%, transparent 72%);
+}
+
+.wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1.12fr 1fr; height: 100%; align-items: center; gap: 56px; padding: 0 86px; }
+
+.kicker {
+	font-family: var(--mono);
+	font-size: 19px;
+	font-weight: 600;
+	letter-spacing: .13em;
+	text-transform: uppercase;
+	color: var(--brand);
+	margin-bottom: 26px;
+}
+
+h1 { font-size: 62px; line-height: 1.04; letter-spacing: -.028em; font-weight: 800; }
+h1 em { font-style: normal; color: var(--brand); }
+body.og h1 { font-size: 60px; }
+
+.sub { margin-top: 24px; font-size: 23px; line-height: 1.45; color: var(--muted); max-width: 20ch; }
+
+.mark { position: absolute; left: 86px; bottom: 64px; display: flex; align-items: center; gap: 13px; z-index: 6; }
+.mark img { width: 40px; height: 40px; display: block; }
+.mark b { font-size: 25px; letter-spacing: -.02em; }
+.mark span { font-family: var(--mono); font-size: 17px; color: var(--faint); margin-left: 6px; }
+
+/* ── the art: a folder tree, the thing the plugin actually is ───────────── */
+
+.art { position: relative; height: 100%; display: flex; align-items: center; }
+
+.panel {
+	width: 100%;
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 2px 4px rgba(11,16,32,.04), 0 44px 80px -40px rgba(11,16,32,.3);
+	overflow: hidden;
+}
+
+.panel__bar { display: flex; align-items: center; gap: 13px; height: 54px; padding: 0 18px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.dots { display: flex; gap: 9px; }
+.dots i { width: 13px; height: 13px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.09); }
+.dots i:nth-child(1) { background: #ff5f57; }
+.dots i:nth-child(2) { background: #febc2e; }
+.dots i:nth-child(3) { background: #28c840; }
+.panel__path { flex: 1; font-family: var(--mono); font-size: 16px; color: var(--muted); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; }
+
+.rows { padding: 12px 0; }
+
+.row { display: flex; align-items: center; gap: 13px; padding: 11px 22px; font-size: 20px; }
+.row__ico { width: 24px; height: 24px; flex: none; }
+.row__ico svg { width: 100%; height: 100%; display: block; }
+.row b { font-weight: 600; }
+.row .n { margin-left: auto; font-family: var(--mono); font-size: 15px; color: var(--faint); background: var(--bg-2); border-radius: 20px; padding: 3px 11px; }
+.row.ind { padding-left: 54px; font-size: 19px; color: var(--ink-2); }
+.row.ind2 { padding-left: 86px; font-size: 19px; color: var(--ink-2); }
+.row.on { background: var(--brand-wash); }
+.row.on b { color: var(--brand); }
+
+/* A big number, for articles that lead with one. */
+.figure { position: absolute; right: 86px; top: 50%; transform: translateY(-50%); text-align: right; z-index: 3; }
+.figure__n { font-family: var(--mono); font-size: 200px; font-weight: 700; letter-spacing: -.05em; line-height: .9; color: var(--brand); }
+.figure__l { font-size: 27px; color: var(--muted); margin-top: 14px; }

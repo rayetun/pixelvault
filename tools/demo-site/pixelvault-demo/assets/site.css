@@ -1,0 +1,1314 @@
+/**
+ * PixelVault demo site — "The Workspace"
+ *
+ * Design language: the site is framed as a two-pane file manager, mirroring the
+ * plugin's own Media Library screen. Hairlines over shadows, density over air,
+ * mono numerals, and a 7-colour folder-chip palette taken from the wp.org banner.
+ *
+ * Everything is namespaced .pvd- so it can never collide with the plugin's own
+ * .pv-doclib / .rmn-gallery classes, or with the theme.
+ */
+
+/* ───────────────────────────────────────────────────────── tokens ───────── */
+
+:root {
+	/* Ink + surface */
+	--pvd-ink:        #0b1020;
+	--pvd-ink-2:      #1e2740;
+	--pvd-muted:      #5b6478;
+	--pvd-faint:      #8a93a8;
+	--pvd-line:       #e4e7f0;
+	--pvd-line-soft:  #eef0f7;
+	--pvd-bg:         #ffffff;
+	--pvd-bg-2:       #f7f8fc;
+	--pvd-bg-3:       #eef1fa;
+
+	/* Brand (from the plugin's own default accent + banner gradient) */
+	--pvd-brand:      #4f46e5;
+	--pvd-brand-2:    #6d28d9;
+	--pvd-brand-ink:  #3730a3;
+	--pvd-brand-wash: #eef0fe;
+
+	/* Pro accent — amber, deliberately NOT the brand indigo, so a Pro row is
+	   legible as "different floor of the same building" at a glance. */
+	--pvd-pro:        #b45309;
+	--pvd-pro-bright: #f59e0b;
+	--pvd-pro-wash:   #fef5e7;
+
+	/* The folder chip palette (the banner's swatches) — this site's signature */
+	--pvd-c1: #3b82f6;
+	--pvd-c2: #22d3ee;
+	--pvd-c3: #10b981;
+	--pvd-c4: #f59e0b;
+	--pvd-c5: #f43f5e;
+	--pvd-c6: #8b5cf6;
+	--pvd-c7: #f97316;
+
+	/* Type */
+	--pvd-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--pvd-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+	/* Metrics */
+	--pvd-rail:   272px;
+	--pvd-gut:    40px;
+	--pvd-radius: 10px;
+	--pvd-radius-lg: 14px;
+	--pvd-head-h: 60px;
+}
+
+/* ─────────────────────────────────────────────────── base + reset ───────── */
+
+body.pvd {
+	font-family: var(--pvd-sans);
+	color: var(--pvd-ink);
+	background: var(--pvd-bg);
+	-webkit-font-smoothing: antialiased;
+	font-size: 16px;
+	line-height: 1.6;
+}
+
+body.pvd * { box-sizing: border-box; }
+
+/* The theme's default content constraint fights the two-pane layout. */
+body.pvd .wp-site-blocks > * { margin-block-start: 0; }
+body.pvd .wp-block-post-content > * { margin-block-start: 0; }
+
+.pvd a { color: var(--pvd-brand); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.pvd a:hover { color: var(--pvd-brand-ink); }
+
+.pvd :where(h1, h2, h3, h4) {
+	font-weight: 700;
+	letter-spacing: -0.021em;
+	line-height: 1.15;
+	color: var(--pvd-ink);
+	margin: 0;
+}
+
+.pvd :focus-visible {
+	outline: 2px solid var(--pvd-brand);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.pvd-mono { font-family: var(--pvd-mono); font-variant-numeric: tabular-nums; }
+
+/* Visually hidden, still announced. */
+.pvd-sr {
+	position: absolute; width: 1px; height: 1px;
+	margin: -1px; padding: 0; overflow: hidden;
+	clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ──────────────────────────────────────────────────── site header ───────── */
+
+.pvd-head {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: saturate(180%) blur(12px);
+	-webkit-backdrop-filter: saturate(180%) blur(12px);
+	border-bottom: 1px solid var(--pvd-line);
+}
+
+.pvd-head__in {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	height: var(--pvd-head-h);
+	padding: 0 var(--pvd-gut);
+	max-width: 1680px;
+	margin: 0 auto;
+}
+
+.pvd .pvd-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+	font-size: 15.5px;
+	letter-spacing: -0.015em;
+	color: var(--pvd-ink);
+	text-decoration: none;
+	flex: none;
+}
+
+.pvd-brand img,
+.pvd-brand svg { width: 28px; height: 28px; display: block; flex: none; }
+
+/* The path field in the header — the workspace tell. Reads as an address bar. */
+.pvd-path {
+	display: none;
+	align-items: center;
+	gap: 7px;
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 32px;
+	padding: 0 12px;
+	border: 1px solid var(--pvd-line);
+	border-radius: 7px;
+	background: var(--pvd-bg-2);
+	font-family: var(--pvd-mono);
+	font-size: 12px;
+	color: var(--pvd-muted);
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.pvd-path b { color: var(--pvd-ink-2); font-weight: 600; }
+.pvd-path .pvd-path__sep { color: var(--pvd-faint); }
+
+@media (min-width: 1100px) { .pvd-path { display: flex; } }
+
+.pvd-head__nav {
+	display: none;
+	align-items: center;
+	gap: 4px;
+	flex: none;
+}
+
+@media (min-width: 900px) { .pvd-head__nav { display: flex; } }
+
+.pvd .pvd-head__nav a {
+	padding: 7px 11px;
+	border-radius: 7px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--pvd-ink-2);
+	text-decoration: none;
+}
+
+.pvd-head__nav a:hover { background: var(--pvd-bg-2); color: var(--pvd-ink); }
+
+/* The 7-colour stripe: the one ornament. No other RayEtun site has it. */
+.pvd-stripe { display: flex; height: 3px; }
+.pvd-stripe i { flex: 1; }
+.pvd-stripe i:nth-child(1) { background: var(--pvd-c1); }
+.pvd-stripe i:nth-child(2) { background: var(--pvd-c2); }
+.pvd-stripe i:nth-child(3) { background: var(--pvd-c3); }
+.pvd-stripe i:nth-child(4) { background: var(--pvd-c4); }
+.pvd-stripe i:nth-child(5) { background: var(--pvd-c5); }
+.pvd-stripe i:nth-child(6) { background: var(--pvd-c6); }
+.pvd-stripe i:nth-child(7) { background: var(--pvd-c7); }
+
+/* ──────────────────────────────────────────────────────── buttons ───────── */
+
+.pvd .pvd-btn,
+.pvd-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	height: 40px;
+	padding: 0 17px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	font-family: inherit;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color .15s, border-color .15s, color .15s;
+}
+
+.pvd .pvd-btn svg,
+.pvd-btn svg { width: 16px; height: 16px; flex: none; }
+
+.pvd .pvd-btn--primary { background: var(--pvd-brand); color: #fff; }
+.pvd .pvd-btn--primary:hover { background: var(--pvd-brand-ink); color: #fff; }
+
+.pvd .pvd-btn--ghost {
+	background: var(--pvd-bg);
+	border-color: var(--pvd-line);
+	color: var(--pvd-ink-2);
+}
+.pvd .pvd-btn--ghost:hover { border-color: #c9cfe0; background: var(--pvd-bg-2); color: var(--pvd-ink); }
+
+.pvd .pvd-btn--pro { background: var(--pvd-pro); color: #fff; }
+.pvd .pvd-btn--pro:hover { background: #92400e; color: #fff; }
+
+.pvd .pvd-btn--sm { height: 34px; padding: 0 13px; font-size: 13.5px; }
+
+/* ───────────────────────────────────────────────────────── layout ───────── */
+
+.pvd-shell {
+	display: block;
+	max-width: 1680px;
+	margin: 0 auto;
+}
+
+@media (min-width: 1100px) {
+	.pvd-shell {
+		display: grid;
+		grid-template-columns: var(--pvd-rail) minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+/* ─────────────────────────────────────────────────── the rail tree ──────── */
+
+.pvd-rail {
+	display: none;
+	position: sticky;
+	top: var(--pvd-head-h);
+	height: calc(100vh - var(--pvd-head-h));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-right: 1px solid var(--pvd-line);
+	background: var(--pvd-bg-2);
+	padding: 20px 14px 28px;
+}
+
+@media (min-width: 1100px) { .pvd-rail { display: block; } }
+
+.pvd-rail__label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 8px 9px;
+	font-family: var(--pvd-mono);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--pvd-faint);
+}
+
+.pvd-rail__label + .pvd-rail__label { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--pvd-line); }
+
+.pvd-tree { list-style: none; margin: 0; padding: 0; }
+
+.pvd .pvd-tree a {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 7px 8px;
+	border-radius: 7px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--pvd-ink-2);
+	text-decoration: none;
+	position: relative;
+}
+
+.pvd-tree a:hover { background: #fff; color: var(--pvd-ink); }
+
+.pvd-tree a[aria-current] {
+	background: #fff;
+	color: var(--pvd-brand-ink);
+	font-weight: 600;
+	box-shadow: inset 2px 0 0 var(--pvd-brand);
+}
+
+/* The colour chip = a folder swatch, exactly as the plugin draws it.
+   One SVG path, not a box plus a ::before tab: two rounded rectangles butted
+   together leave a notch at the seam that shifts with the zoom level. */
+.pvd-chip {
+	width: 17px;
+	height: 14px;
+	flex: none;
+	display: block;
+	color: var(--pvd-faint);
+}
+
+.pvd-tree li:nth-child(7n+1) .pvd-chip { color: var(--pvd-c1); }
+.pvd-tree li:nth-child(7n+2) .pvd-chip { color: var(--pvd-c2); }
+.pvd-tree li:nth-child(7n+3) .pvd-chip { color: var(--pvd-c3); }
+.pvd-tree li:nth-child(7n+4) .pvd-chip { color: var(--pvd-c4); }
+.pvd-tree li:nth-child(7n+5) .pvd-chip { color: var(--pvd-c5); }
+.pvd-tree li:nth-child(7n+6) .pvd-chip { color: var(--pvd-c6); }
+.pvd-tree li:nth-child(7n+7) .pvd-chip { color: var(--pvd-c7); }
+
+.pvd-tree__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+.pvd-count {
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	font-variant-numeric: tabular-nums;
+	color: var(--pvd-faint);
+	background: var(--pvd-bg-3);
+	border-radius: 20px;
+	padding: 1px 7px;
+	flex: none;
+}
+
+.pvd-tree a[aria-current] .pvd-count { background: var(--pvd-brand-wash); color: var(--pvd-brand-ink); }
+
+/* Pro rows in the rail: amber lock, never disabled-looking — they go somewhere. */
+.pvd-tree--pro a { color: var(--pvd-ink-2); }
+.pvd-tree--pro .pvd-chip { color: var(--pvd-pro-bright); }
+
+.pvd-lock { width: 11px; height: 11px; flex: none; color: var(--pvd-pro); }
+
+.pvd-rail__foot {
+	margin-top: 22px;
+	padding-top: 14px;
+	border-top: 1px solid var(--pvd-line);
+}
+
+/* ───────────────────────────────────────────────────────── panes ────────── */
+
+.pvd-pane { min-width: 0; }
+
+.pvd-sec {
+	padding: 104px var(--pvd-gut) 108px;
+	border-bottom: 1px solid var(--pvd-line-soft);
+	/* Anchors must land on the section's real top edge, under the sticky
+	   header — not 12px into it, which clipped the heading. */
+	scroll-margin-top: var(--pvd-head-h);
+}
+
+/* Alternate the ground so a long scroll reads as distinct sections rather than
+   one unbroken sheet. Done on the element, not :nth-of-type, because the page
+   builder emits sections in a different order on every page. */
+.pvd-pane .pvd-sec:nth-of-type(even) { background: var(--pvd-bg-2); }
+.pvd-pane .pvd-sec:nth-of-type(even) .pvd-win { box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 32px rgba(15, 23, 42, .07); }
+
+/* A hairline rule tucked under the header marks where a section begins when
+   you arrive by anchor. */
+.pvd-sec + .pvd-sec { border-top: 0; }
+
+/* Both classes, so these match the parity rule's specificity and win on order. */
+.pvd-pane .pvd-sec.pvd-sec--tint { background: var(--pvd-bg-2); }
+.pvd-pane .pvd-sec.pvd-sec--wash { background: linear-gradient(180deg, var(--pvd-brand-wash), #fff 70%); }
+.pvd-sec--flush { padding-top: 76px; }
+
+.pvd-sec__in { max-width: 1120px; }
+
+/* The breadcrumb that opens every section — the repeating motif. */
+.pvd-crumb {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	margin-bottom: 18px;
+	font-family: var(--pvd-mono);
+	font-size: 11.5px;
+	letter-spacing: 0.02em;
+	color: var(--pvd-faint);
+}
+
+.pvd-crumb b { color: var(--pvd-brand); font-weight: 600; }
+
+.pvd-h2 { font-size: clamp(26px, 3.2vw, 36px); margin-bottom: 12px; }
+.pvd-h3 { font-size: 18px; margin-bottom: 6px; letter-spacing: -0.012em; }
+
+.pvd-lede {
+	font-size: clamp(16px, 1.3vw, 17.5px);
+	color: var(--pvd-muted);
+	max-width: 65ch;
+	margin: 0 0 28px;
+}
+
+.pvd-try {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 22px;
+	padding: 7px 13px 7px 11px;
+	border: 1px dashed #c7cde0;
+	border-radius: 20px;
+	background: var(--pvd-bg);
+	font-size: 13px;
+	color: var(--pvd-ink-2);
+}
+
+.pvd-try svg { width: 14px; height: 14px; color: var(--pvd-brand); flex: none; }
+
+.pvd-try b {
+	font-family: var(--pvd-mono);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--pvd-brand-ink);
+	background: var(--pvd-brand-wash);
+	border-radius: 4px;
+	padding: 1px 6px;
+}
+
+/* ──────────────────────────────────────────────────── the hero ──────────── */
+
+.pvd-hero { padding: 56px var(--pvd-gut) 48px; }
+
+.pvd-hero h1 {
+	font-size: clamp(34px, 4.6vw, 54px);
+	letter-spacing: -0.032em;
+	line-height: 1.04;
+	max-width: 17ch;
+	margin-bottom: 18px;
+}
+
+.pvd-hero h1 em {
+	font-style: normal;
+	background: linear-gradient(100deg, var(--pvd-brand), var(--pvd-brand-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.pvd-hero__lede {
+	font-size: clamp(16.5px, 1.5vw, 19px);
+	color: var(--pvd-muted);
+	max-width: 56ch;
+	margin: 0 0 26px;
+}
+
+
+.pvd-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.pvd-fineprint { margin: 14px 0 0; font-size: 13px; color: var(--pvd-faint); }
+
+/* ──────────────────────────────────── the window frame (signature) ──────── */
+
+.pvd-win {
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+	background: var(--pvd-bg);
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(11, 16, 32, .04), 0 14px 38px -18px rgba(11, 16, 32, .18);
+}
+
+.pvd-win__bar {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 40px;
+	padding: 0 13px;
+	border-bottom: 1px solid var(--pvd-line);
+	background: var(--pvd-bg-2);
+}
+
+/* Traffic lights. Real stoplight colours, with a hairline to keep the
+   yellow and green legible against the light bar. */
+.pvd-win__dots { display: flex; gap: 8px; flex: none; }
+.pvd-win__dots i {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	background: #d8dce8;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .09);
+}
+.pvd-win__dots i:nth-child(1) { background: #ff5f57; }
+.pvd-win__dots i:nth-child(2) { background: #febc2e; }
+.pvd-win__dots i:nth-child(3) { background: #28c840; }
+
+.pvd-win__path {
+	flex: 1 1 auto;
+	min-width: 0;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	padding: 0 10px;
+	border-radius: 6px;
+	background: var(--pvd-bg);
+	border: 1px solid var(--pvd-line);
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	color: var(--pvd-muted);
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.pvd-win__tag {
+	flex: none;
+	font-family: var(--pvd-mono);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--pvd-c3);
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.pvd-win__tag::before {
+	content: "";
+	width: 6px; height: 6px; border-radius: 50%;
+	background: currentColor;
+}
+
+.pvd-win__tag--pro { color: var(--pvd-pro); }
+
+/* Padded by default. Most blocks draw right to their own edge, which inside a
+   window frame reads as a rendering fault rather than a design. Blocks that
+   frame themselves opt out with --flush. */
+.pvd-win__body { padding: 20px 22px 24px; }
+.pvd-win__body--flush { padding: 0; }
+
+/* First and last children should not add to the body padding. */
+.pvd-win__body > :first-child { margin-top: 0; }
+.pvd-win__body > :last-child { margin-bottom: 0; }
+
+/* The plugin's own block, dropped inside a window, should not double its frame. */
+.pvd-win .pv-doclib--framed {
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+/* ───────────────────────────────────────────────────── stat strip ───────── */
+
+.pvd-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	margin-top: 30px;
+	background: var(--pvd-line);
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius);
+	overflow: hidden;
+}
+
+@media (min-width: 760px) { .pvd-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.pvd-stat { background: var(--pvd-bg); padding: 16px 18px; }
+
+.pvd-stat__n {
+	font-family: var(--pvd-mono);
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	color: var(--pvd-ink);
+	display: block;
+	line-height: 1.2;
+}
+
+.pvd-stat__l { font-size: 12.5px; color: var(--pvd-muted); display: block; margin-top: 2px; }
+
+/* ──────────────────────────────────────────────────── feature grid ──────── */
+
+.pvd-grid {
+	display: grid;
+	gap: 1px;
+	background: var(--pvd-line);
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius);
+	overflow: hidden;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Three across rather than four, for a grid whose card count divides by 3. */
+.pvd-grid--3 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.pvd-card { background: var(--pvd-bg); padding: 22px 22px 24px; }
+.pvd-card p { margin: 0; font-size: 14.5px; color: var(--pvd-muted); }
+
+.pvd-card__ico {
+	width: 32px; height: 32px;
+	display: grid; place-items: center;
+	border-radius: 8px;
+	background: var(--pvd-brand-wash);
+	color: var(--pvd-brand);
+	margin-bottom: 13px;
+}
+
+.pvd-card__ico svg { width: 17px; height: 17px; }
+
+.pvd-card--pro .pvd-card__ico { background: var(--pvd-pro-wash); color: var(--pvd-pro); }
+.pvd-card--pro { position: relative; }
+
+/* On a card the badge sits on the icon's row, not in the heading -- a long
+   heading used to push it onto a line of its own. */
+.pvd-card--pro > .pvd-pro-tag {
+	position: absolute;
+	top: 24px;
+	right: 22px;
+	margin-left: 0;
+}
+
+/* ─────────────────────────────────────────────────────── pro badge ──────── */
+
+.pvd-pro-tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	vertical-align: middle;
+	margin-left: 7px;
+	padding: 1px 7px 2px;
+	border-radius: 20px;
+	background: var(--pvd-pro-wash);
+	border: 1px solid #f3d9a8;
+	font-family: var(--pvd-mono);
+	font-size: 9.5px;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--pvd-pro);
+	text-decoration: none;
+	line-height: 1.5;
+}
+
+.pvd a.pvd-pro-tag:hover { background: #fdecd0; color: #92400e; }
+
+/* ───────────────────────────────────────────────────── pricing ──────────── */
+
+.pvd-plans {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	margin-top: 8px;
+}
+
+.pvd-plan {
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+	padding: 24px 22px 26px;
+	background: var(--pvd-bg);
+	display: flex;
+	flex-direction: column;
+}
+
+.pvd-plan--best { border-color: var(--pvd-brand); box-shadow: 0 0 0 3px var(--pvd-brand-wash); }
+
+.pvd-plan__tier {
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--pvd-muted);
+}
+
+.pvd-plan__price {
+	font-family: var(--pvd-mono);
+	font-size: 34px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	margin: 8px 0 2px;
+}
+
+.pvd-plan__price small { font-size: 13px; font-weight: 500; color: var(--pvd-muted); letter-spacing: 0; }
+
+.pvd-plan__note { font-size: 13px; color: var(--pvd-muted); margin: 0 0 18px; }
+.pvd-plan .pvd-btn { width: 100%; margin-top: auto; }
+
+/* ───────────────────────────────────────────────────── compare table ────── */
+
+.pvd-table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--pvd-line); border-radius: var(--pvd-radius); }
+
+.pvd-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+.pvd-table th, .pvd-table td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--pvd-line-soft); }
+.pvd-table thead th { background: var(--pvd-bg-2); font-size: 12.5px; letter-spacing: .02em; color: var(--pvd-muted); font-weight: 600; }
+.pvd-table tbody tr:last-child td { border-bottom: 0; }
+.pvd-table td:not(:first-child), .pvd-table th:not(:first-child) { text-align: center; width: 110px; }
+.pvd-yes { color: #047857; font-weight: 600; }
+.pvd-no  { color: var(--pvd-faint); }
+
+/* ───────────────────────────────────────────────────────── faq ──────────── */
+
+
+
+/* ──────────────────────────────────────────────────────── footer ────────── */
+
+.pvd-foot { background: var(--pvd-ink); color: #c3cadb; padding: 52px var(--pvd-gut) 30px; }
+.pvd-foot a { color: #e6eaf5; text-decoration: none; }
+.pvd-foot a:hover { color: #fff; text-decoration: underline; }
+.pvd-foot__in { max-width: 1240px; margin: 0 auto; }
+
+.pvd-foot__top { display: grid; gap: 34px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .pvd-foot__top { grid-template-columns: 1.4fr repeat(3, 1fr); } }
+
+.pvd-foot h4 {
+	font-family: var(--pvd-mono);
+	font-size: 10.5px;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: #7d879f;
+	margin: 0 0 12px;
+	font-weight: 600;
+}
+
+.pvd-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+
+.pvd-foot__brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; margin-bottom: 10px; }
+.pvd-foot__brand img { width: 26px; height: 26px; border-radius: 7px; }
+.pvd-foot__pitch { font-size: 14px; max-width: 34ch; margin: 0; color: #9aa4bd; }
+
+.pvd-foot__studio {
+	margin-top: 34px; padding-top: 22px;
+	border-top: 1px solid #222b45;
+	display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
+}
+
+.pvd-foot__studio p { margin: 0; font-size: 13.5px; color: #9aa4bd; max-width: 52ch; }
+
+.pvd .pvd-btn--onDark { background: transparent; border-color: #333d5c; color: #e6eaf5; }
+.pvd .pvd-btn--onDark:hover { background: #1a2238; border-color: #44507a; color: #fff; }
+
+.pvd-foot__note {
+	margin-top: 26px;
+	font-size: 12.5px;
+	color: #7d879f;
+	display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between;
+}
+
+/* ─────────────────────────────────────────── mobile section nav ─────────── */
+
+.pvd-mobnav {
+	display: block;
+	position: sticky;
+	top: var(--pvd-head-h);
+	z-index: 40;
+	background: var(--pvd-bg);
+	border-bottom: 1px solid var(--pvd-line);
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+}
+
+.pvd-mobnav::-webkit-scrollbar { display: none; }
+
+@media (min-width: 1100px) { .pvd-mobnav { display: none; } }
+
+.pvd-mobnav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 8px 14px; }
+.pvd .pvd-mobnav a {
+	display: block; white-space: nowrap;
+	padding: 6px 11px; border-radius: 20px;
+	font-size: 13.5px; font-weight: 500; color: var(--pvd-ink-2); text-decoration: none;
+	background: var(--pvd-bg-2);
+}
+.pvd-mobnav a:hover { background: var(--pvd-bg-3); }
+
+/* ───────────────────────────────────── plugin block adjustments ─────────── */
+
+/* The Gallery used to carry its own inner padding here; the window body now
+   supplies it, so it must not be added twice. */
+.pvd-win__body > .rmn-gallery { margin: 0; }
+
+/* Keep long demo pages from scrolling sideways on a phone. */
+@media (max-width: 640px) {
+	:root { --pvd-gut: 20px; }
+	.pvd-hero { padding-top: 38px; }
+	.pvd-sec { padding-top: 48px; padding-bottom: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pvd * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* ═══════════════════════════════════════════════ added by the page builder ══ */
+
+/* Spacing and colour for rail group labels. The base .pvd-rail__label rule
+   lives above; these two only handle groups after the first. */
+.pvd-rail__label--spaced {
+	margin-top: 22px;
+	padding-top: 14px;
+	border-top: 1px solid var(--pvd-line);
+}
+.pvd-rail__label--pro { color: var(--pvd-pro); }
+
+.pvd-rail__cta { display: block; margin-top: 22px; text-align: center; }
+
+/* A Pro block that could not render, because Pro is inactive or unlicensed.
+   Visible on purpose: a silent gap in the page is worse than an explanation. */
+.pvd-missing {
+	border: 1px dashed var(--pvd-pro);
+	border-radius: var(--pvd-radius);
+	background: var(--pvd-pro-wash);
+	color: var(--pvd-pro);
+	padding: 18px 20px;
+	font-size: 14px;
+}
+
+/* An aside inside running text. */
+.pvd-note {
+	border-left: 3px solid var(--pvd-brand);
+	background: var(--pvd-bg-2);
+	border-radius: 0 var(--pvd-radius) var(--pvd-radius) 0;
+	padding: 14px 18px;
+	margin: 18px 0;
+	font-size: 14.5px;
+	color: var(--pvd-ink-2);
+}
+
+/* Docs: contents list and sections. */
+.pvd-toc {
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+	background: var(--pvd-bg-2);
+	padding: 20px 24px 24px;
+	margin: 26px 0 40px;
+}
+.pvd-toc__label {
+	margin: 0 0 12px;
+	font-family: var(--pvd-mono);
+	font-size: 10.5px;
+	font-weight: 600;
+	letter-spacing: .11em;
+	text-transform: uppercase;
+	color: var(--pvd-faint);
+}
+.pvd-toc ol {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	columns: 2;
+	column-gap: 36px;
+}
+.pvd-toc li { break-inside: avoid; margin-bottom: 7px; font-size: 14.5px; }
+.pvd-toc a { text-decoration: none; border-bottom: 1px solid transparent; }
+.pvd-toc a:hover { border-bottom-color: currentColor; }
+
+.pvd-doc {
+	padding-top: 30px;
+	margin-top: 30px;
+	border-top: 1px solid var(--pvd-line-soft);
+	scroll-margin-top: calc(var(--pvd-head-h) + 20px);
+}
+.pvd-doc:first-of-type { border-top: 0; }
+.pvd-doc p { margin: 0 0 12px; color: var(--pvd-muted); font-size: 15px; max-width: 72ch; }
+.pvd-doc code {
+	font-family: var(--pvd-mono);
+	font-size: 12.5px;
+	background: var(--pvd-brand-wash);
+	color: var(--pvd-brand-ink);
+	border-radius: 4px;
+	padding: 1px 6px;
+}
+
+/* Plan cards. */
+.pvd-plan__name {
+	margin: 0 0 6px;
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--pvd-faint);
+}
+.pvd-plan__blurb { margin: 10px 0 18px; font-size: 14px; color: var(--pvd-muted); }
+
+.pvd-plan-notes {
+	list-style: none;
+	margin: 22px 0 0;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 26px;
+	font-size: 13.5px;
+	color: var(--pvd-muted);
+}
+.pvd-plan-notes li { position: relative; padding-left: 16px; }
+.pvd-plan-notes li::before {
+	content: "";
+	position: absolute;
+	left: 0; top: .55em;
+	width: 6px; height: 6px;
+	border-radius: 50%;
+	background: var(--pvd-c3);
+}
+
+@media (max-width: 720px) {
+	.pvd-toc ol { columns: 1; }
+}
+
+/* ═════════════════════════════════════════════════ added by the shell ══════ */
+
+/* Keyboard users land here first; it stays hidden until focused. */
+.pvd-skip {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	z-index: 100;
+	background: var(--pvd-brand);
+	color: #fff;
+	padding: 10px 18px;
+	border-radius: 0 0 var(--pvd-radius) 0;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.pvd-skip:focus { left: 0; }
+
+.pvd-h1 {
+	font-size: clamp(32px, 4vw, 46px);
+	line-height: 1.08;
+	letter-spacing: -.028em;
+	font-weight: 800;
+	margin: 0 0 14px;
+}
+
+/* Article body: generous measure, nothing exotic. */
+.pvd-prose { margin-top: 30px; }
+.pvd-prose p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.68; color: var(--pvd-ink-2); max-width: 70ch; }
+.pvd-prose h3 { margin: 34px 0 12px; font-size: 21px; letter-spacing: -.015em; }
+.pvd-prose ul { margin: 0 0 18px 22px; max-width: 68ch; }
+.pvd-prose li { margin-bottom: 8px; font-size: 16px; line-height: 1.6; color: var(--pvd-ink-2); }
+.pvd-prose code {
+	font-family: var(--pvd-mono);
+	font-size: 13px;
+	background: var(--pvd-brand-wash);
+	color: var(--pvd-brand-ink);
+	border-radius: 4px;
+	padding: 1px 6px;
+}
+
+.pvd-article__hero {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 26px 0 0;
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+}
+
+/* Article cards in the archive. */
+.pvd-card--link { display: block; text-decoration: none; color: inherit; transition: border-color .15s ease; }
+.pvd-card--link:hover { border-color: var(--pvd-brand); }
+.pvd-card__img {
+	display: block;
+	width: calc(100% + 44px);
+	margin: -22px -22px 18px;
+	height: auto;
+	border-bottom: 1px solid var(--pvd-line);
+}
+.pvd-card__date {
+	display: block;
+	margin-top: 14px;
+	font-family: var(--pvd-mono);
+	font-size: 12px;
+	color: var(--pvd-faint);
+}
+
+.pvd-pager { margin-top: 34px; display: flex; gap: 8px; flex-wrap: wrap; }
+.pvd-pager .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	height: 34px;
+	padding: 0 10px;
+	border: 1px solid var(--pvd-line);
+	border-radius: 8px;
+	font-family: var(--pvd-mono);
+	font-size: 13px;
+	text-decoration: none;
+}
+.pvd-pager .page-numbers.current { background: var(--pvd-brand); border-color: var(--pvd-brand); color: #fff; }
+
+/* ─────────────────────────────────────────── rail scrollbar ─────────────── */
+
+/* The default scrollbar is a hard grey bar hard against the rail's edge and
+   pulls the eye away from the tree. Thin it, tint it to the page's own line
+   colour, and let it fade up on hover. Firefox gets scrollbar-color; WebKit
+   and Blink get the pseudo-elements. */
+.pvd-rail {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(100, 116, 139, .22) transparent;
+}
+
+.pvd-rail::-webkit-scrollbar { width: 8px; }
+.pvd-rail::-webkit-scrollbar-track { background: transparent; }
+
+.pvd-rail::-webkit-scrollbar-thumb {
+	background-color: rgba(100, 116, 139, .22);
+	border-radius: 999px;
+	/* Inset the thumb from the rail's edge without a wrapper element. */
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+
+.pvd-rail:hover { scrollbar-color: rgba(100, 116, 139, .4) transparent; }
+.pvd-rail:hover::-webkit-scrollbar-thumb { background-color: rgba(100, 116, 139, .4); }
+.pvd-rail::-webkit-scrollbar-thumb:hover { background-color: rgba(71, 85, 105, .55); }
+
+/* ──────────────────────────────── suggested search chips ────────────────── */
+
+.pvd-qchip {
+	display: inline-block;
+	margin: 0 6px 0 0;
+	padding: 4px 11px;
+	border: 1px solid var(--pvd-line);
+	border-radius: 999px;
+	background: #fff;
+	font-family: var(--pvd-mono);
+	font-size: 12.5px;
+	color: var(--pvd-brand-ink);
+	text-decoration: none;
+	transition: border-color .12s ease, background .12s ease;
+}
+
+.pvd-qchip:hover {
+	border-color: var(--pvd-brand);
+	background: var(--pvd-brand-wash);
+}
+
+/* ─────────────────────────── a labelled still, not a live block ─────────── */
+
+/* Used where a block genuinely cannot render for a signed-out visitor. It is
+   deliberately flatter than the real thing and carries its own label, so it is
+   never mistaken for the live block above it. */
+.pvd-shot {
+	margin-top: 18px;
+	border: 1px dashed var(--pvd-line);
+	border-radius: 12px;
+	background: var(--pvd-bg-2);
+	overflow: hidden;
+}
+
+.pvd-shot__tag {
+	margin: 0;
+	padding: 9px 16px;
+	border-bottom: 1px dashed var(--pvd-line);
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--pvd-faint);
+}
+
+.pvd-shot__body { padding: 20px; }
+.pvd-shot__body img { display: block; border-radius: 8px; margin-bottom: 14px; max-width: 220px; height: auto; }
+
+.pvd-shot__body label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--pvd-ink-2);
+}
+
+.pvd-shot__field {
+	padding: 10px 12px;
+	border: 1px solid var(--pvd-line);
+	border-radius: 8px;
+	background: #fff;
+	font-size: 14px;
+	color: var(--pvd-ink);
+	max-width: 560px;
+}
+
+.pvd-shot__row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+
+.pvd-shot__btn {
+	padding: 7px 14px;
+	border-radius: 8px;
+	background: var(--pvd-brand);
+	color: #fff;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.pvd-shot__ok { font-size: 13px; color: #0f7b53; }
+
+/* ───────────────────────────────────────────── the article page ─────────── */
+
+/* A reading measure, not the full pane width. Long-form at 1120px is a wall. */
+.pvd-article .pvd-sec__in { max-width: 1060px; }
+
+.pvd-article__head { max-width: 42rem; }
+.pvd-article__head .pvd-h1 { margin-bottom: 14px; }
+.pvd-article__head .pvd-lede { font-size: 20px; line-height: 1.55; color: var(--pvd-ink-2); }
+
+.pvd-article__meta {
+	margin: 18px 0 0;
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	font-family: var(--pvd-mono);
+	font-size: 12.5px;
+	color: var(--pvd-faint);
+}
+
+.pvd-article__hero {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 34px 0 0;
+	border-radius: 14px;
+	border: 1px solid var(--pvd-line);
+}
+
+/* Prose beside a sticky contents list, and a single column below 1240px —
+   the rail already takes 272px, so two sidebars need real width to work. */
+.pvd-article__cols { display: block; margin-top: 40px; }
+
+@media (min-width: 1240px) {
+	.pvd-article__cols {
+		display: grid;
+		/* The first track is the reading measure itself, not 1fr. With 1fr the
+		   prose stopped at its 42rem cap and the leftover width became a dead
+		   gutter to the left of the contents list. */
+		grid-template-columns: minmax(0, 42rem) minmax(190px, 296px);
+		gap: 52px;
+		align-items: start;
+	}
+}
+
+.pvd-article .pvd-prose { max-width: 42rem; }
+
+.pvd-article__aside { display: none; }
+
+@media (min-width: 1240px) {
+	.pvd-article__aside {
+		display: block;
+		position: sticky;
+		top: calc(var(--pvd-head-h) + 28px);
+	}
+}
+
+.pvd-toc--side { border-left: 2px solid var(--pvd-line); padding-left: 16px; }
+
+/* One column — the docs TOC sets columns: 2 on the shared class. */
+.pvd-toc--side ol { columns: 1; column-gap: normal; }
+
+.pvd-toc--side .pvd-toc__tag {
+	margin: 0 0 10px;
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--pvd-faint);
+}
+
+.pvd-toc--side li { margin-bottom: 9px; }
+
+.pvd-toc--side a {
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--pvd-ink-2);
+	text-decoration: none;
+	display: block;
+	border-bottom: 0;
+}
+
+.pvd-toc--side a:hover { color: var(--pvd-brand-ink); }
+
+/* Headings need to clear the sticky header when reached from the contents. */
+.pvd-prose .pvd-a-h { scroll-margin-top: calc(var(--pvd-head-h) + 20px); }
+
+/* ── the "in short" box ── */
+
+.pvd-key {
+	margin: 32px 0 36px;
+	padding: 22px 24px;
+	border: 1px solid var(--pvd-line);
+	border-left: 3px solid var(--pvd-brand);
+	border-radius: 0 12px 12px 0;
+	background: var(--pvd-bg-2);
+}
+
+.pvd-key__tag {
+	margin: 0 0 12px;
+	font-family: var(--pvd-mono);
+	font-size: 11px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--pvd-brand-ink);
+}
+
+.pvd-key ul { margin: 0; padding-left: 20px; }
+.pvd-key li { margin-bottom: 8px; font-size: 15px; line-height: 1.55; color: var(--pvd-ink-2); }
+.pvd-key li:last-child { margin-bottom: 0; }
+
+/* ── questions ── */
+
+.pvd-qa {
+	margin: 10px 0 0;
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+	background: var(--pvd-bg);
+	overflow: hidden;
+}
+
+/* The border is the reason this padding exists: without it the questions sit
+   on the rule. */
+.pvd-qa__item { padding: 20px 24px 22px; border-bottom: 1px solid var(--pvd-line-soft); }
+.pvd-qa__item:last-child { border-bottom: 0; }
+
+.pvd-qa__item h3 {
+	margin: 0 0 8px;
+	font-size: 16.5px;
+	font-weight: 650;
+	line-height: 1.4;
+	color: var(--pvd-ink);
+}
+
+.pvd-qa__item p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--pvd-ink-2); max-width: none; }
+
+/* ── the close ── */
+
+.pvd-article__foot {
+	max-width: 42rem;
+	margin-top: 52px;
+	padding-top: 30px;
+	border-top: 1px solid var(--pvd-line);
+}
+
+.pvd-article__cta {
+	margin: 0 0 18px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--pvd-ink-2);
+}
+
+/* Article headings need air beneath them — the shared .pvd-prose rules set a
+   top margin only, which left every H2 clamped to its first paragraph. */
+.pvd-article .pvd-prose .pvd-a-h {
+	margin-top: 44px;
+	margin-bottom: 14px;
+	font-size: 25px;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.pvd-article .pvd-prose h3 { margin-top: 30px; margin-bottom: 10px; }
+.pvd-article .pvd-prose > p:first-child { margin-top: 0; }
+
+/* A quiet "there is more of this elsewhere" line under a section's window. */
+.pvd-sec__more { margin: 18px 0 0; font-size: 14.5px; }
+.pvd-sec__more a { color: var(--pvd-brand-ink); text-decoration: none; font-weight: 500; }
+.pvd-sec__more a:hover { text-decoration: underline; }
+
+/* Live metadata search: the results fade while the next set is on the wire,
+   so a search that returns the same count still reads as having happened. */
+.pvpro-search.is-searching .pvdemo-results { opacity: .45; transition: opacity .12s ease; }
+.pvdemo-results { min-height: 1px; }
+
+/* ─────────────────────────────────── the Playground sandbox ─────────────── */
+
+/* Footer fine print under the sandbox link: it is slower than every other
+   link on the site, so say so before it is clicked. */
+.pvd-foot__hint {
+	margin: 12px 0 0;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: #7f8aa6;
+	max-width: 30ch;
+}
+
+/* The callout at the top of the docs page. Two-up on desktop, stacked on a
+   phone, with the button never shrinking below its label. */
+.pvd-sandbox {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px 28px;
+	margin: 28px 0 8px;
+	padding: 22px 24px;
+	border: 1px solid var(--pvd-line);
+	border-radius: var(--pvd-radius-lg);
+	background: var(--pvd-brand-wash);
+}
+
+.pvd-sandbox__text { flex: 1 1 320px; min-width: 0; }
+
+.pvd-sandbox__h {
+	margin: 0 0 6px;
+	font-size: 16.5px;
+	font-weight: 650;
+	letter-spacing: -.01em;
+	color: var(--pvd-ink);
+}
+
+.pvd-sandbox__p {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 1.6;
+	color: var(--pvd-muted);
+	max-width: 62ch;
+}
+
+.pvd-sandbox .pvd-btn { flex: none; }

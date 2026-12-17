@@ -1,0 +1,150 @@
+/* Harborline Coffee Roasters — an invented brand, used as the demo site's
+   sample asset library. Its palette is deliberately NOT PixelVault's indigo:
+   the folders belong to a client, not to us.
+
+   Rendered at 1200x900 for the Gallery block. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+	--harbor: #0f3d3e;
+	--teal: #1b6b63;
+	--teal-2: #2f8f80;
+	--sand: #e8dcc8;
+	--cream: #f5f1e8;
+	--burnt: #c2571f;
+	--clay: #a8431a;
+	--ink: #14201f;
+	--sans: "Inter", -apple-system, "Segoe UI", system-ui, sans-serif;
+	--serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+body {
+	width: 1200px;
+	height: 900px;
+	overflow: hidden;
+	position: relative;
+	font-family: var(--sans);
+	color: var(--ink);
+	background: var(--cream);
+	-webkit-font-smoothing: antialiased;
+	display: grid;
+	place-items: center;
+}
+
+.bleed { position: absolute; inset: 0; }
+
+/* ── the wordmark ───────────────────────────────────────────────────────── */
+
+.lockup { text-align: center; }
+.lockup__mark { width: 132px; height: 132px; margin: 0 auto 34px; display: block; }
+.lockup__name {
+	font-family: var(--serif);
+	font-size: 76px;
+	letter-spacing: -.012em;
+	line-height: 1;
+}
+.lockup__rule { width: 96px; height: 2px; margin: 26px auto; background: currentColor; opacity: .32; }
+.lockup__sub {
+	font-family: var(--mono);
+	font-size: 19px;
+	letter-spacing: .34em;
+	text-transform: uppercase;
+	opacity: .62;
+}
+
+.on-dark { color: var(--cream); }
+.bg-harbor { background: var(--harbor); }
+.bg-teal { background: var(--teal); }
+.bg-sand { background: var(--sand); }
+.bg-burnt { background: var(--burnt); }
+
+/* ── palette card ───────────────────────────────────────────────────────── */
+
+.sheet { width: 100%; height: 100%; padding: 76px 80px; display: flex; flex-direction: column; }
+.sheet__kicker {
+	font-family: var(--mono);
+	font-size: 17px;
+	letter-spacing: .26em;
+	text-transform: uppercase;
+	opacity: .55;
+	margin-bottom: 14px;
+}
+.sheet__title { font-family: var(--serif); font-size: 54px; letter-spacing: -.015em; margin-bottom: 48px; }
+
+.swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; flex: 1; }
+.sw { border-radius: 14px; padding: 26px; display: flex; flex-direction: column; justify-content: flex-end; }
+.sw b { font-size: 25px; font-weight: 600; }
+.sw span { font-family: var(--mono); font-size: 18px; opacity: .72; margin-top: 5px; }
+
+/* ── type specimen ──────────────────────────────────────────────────────── */
+
+.spec { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.spec__big { font-family: var(--serif); font-size: 128px; line-height: .92; letter-spacing: -.03em; }
+.spec__row { display: flex; align-items: baseline; gap: 22px; border-top: 1px solid rgba(20,32,31,.16); padding-top: 20px; }
+.spec__row em { font-style: normal; font-family: var(--mono); font-size: 16px; opacity: .55; width: 136px; flex: none; }
+.spec__row p { font-family: var(--serif); font-size: 34px; }
+.spec__row p.s { font-family: var(--sans); font-size: 23px; opacity: .78; }
+
+/* ── packaging ──────────────────────────────────────────────────────────── */
+
+.scene { width: 100%; height: 100%; display: grid; place-items: center; position: relative; }
+.scene::after {
+	content: "";
+	position: absolute;
+	left: 50%; bottom: 168px;
+	width: 440px; height: 34px;
+	transform: translateX(-50%);
+	background: radial-gradient(ellipse at center, rgba(15,61,62,.28), transparent 68%);
+}
+
+.bag {
+	width: 330px; height: 460px;
+	border-radius: 16px 16px 8px 8px;
+	position: relative;
+	display: flex; flex-direction: column; align-items: center;
+	padding: 54px 30px 34px;
+	box-shadow: 0 30px 60px -28px rgba(15,61,62,.55), inset -46px 0 70px -50px rgba(0,0,0,.42);
+}
+.bag::before {
+	content: ""; position: absolute; top: 0; left: 36px; right: 36px; height: 20px;
+	border-radius: 0 0 10px 10px; background: rgba(0,0,0,.16);
+}
+.bag__label {
+	width: 100%; background: var(--cream); border-radius: 8px;
+	padding: 30px 20px; text-align: center; color: var(--ink);
+	margin-top: 44px;
+}
+.bag__label .n { font-family: var(--serif); font-size: 34px; line-height: 1.05; }
+.bag__label .r { width: 48px; height: 2px; background: currentColor; opacity: .3; margin: 14px auto; }
+.bag__label .v { font-family: var(--mono); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; opacity: .62; }
+.bag__foot { margin-top: auto; font-family: var(--mono); font-size: 14px; letter-spacing: .22em; text-transform: uppercase; opacity: .72; }
+
+/* ── poster ─────────────────────────────────────────────────────────────── */
+
+.poster { width: 100%; height: 100%; padding: 86px; display: flex; flex-direction: column; justify-content: space-between; }
+.poster h2 { font-family: var(--serif); font-size: 104px; line-height: .96; letter-spacing: -.028em; max-width: 14ch; }
+.poster__meta { display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--mono); font-size: 18px; letter-spacing: .18em; text-transform: uppercase; opacity: .72; }
+
+/* ── pattern ────────────────────────────────────────────────────────────── */
+
+.pattern { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; }
+.pattern i { display: grid; place-items: center; }
+.pattern svg { width: 54%; height: 54%; opacity: .9; }
+
+/* ── stationery ─────────────────────────────────────────────────────────── */
+
+.cards { position: relative; width: 760px; height: 470px; }
+.card {
+	position: absolute; width: 480px; height: 282px; border-radius: 12px;
+	box-shadow: 0 26px 50px -24px rgba(15,61,62,.5);
+	padding: 40px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.card--back { top: 0; left: 0; transform: rotate(-7deg); }
+.card--front { bottom: 0; right: 0; transform: rotate(4deg); }
+.card .nm { font-family: var(--serif); font-size: 32px; }
+.card .ttl { font-family: var(--mono); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; opacity: .66; margin-top: 7px; }
+.card .ct { font-family: var(--mono); font-size: 15px; opacity: .74; line-height: 1.7; }
+.card svg { width: 48px; height: 48px; }
+.card .lockup__sub { font-size: 15px; letter-spacing: .24em; }
