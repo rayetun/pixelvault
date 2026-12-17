@@ -128,7 +128,7 @@ Content Folders keep your editorial workflow tidy — group drafts, campaigns, s
 
 PixelVault stores folder assignments in WordPress's native taxonomy tables (`wp_term_relationships`). Physical files stay exactly where they are. Deleting a folder never deletes files.
 
-Because folders use WordPress's own taxonomy tables, they stay fast as your library grows. In our testing with 10,000 media files, browsing folders and filtering the grid answered in a few milliseconds, and the folder sidebar's counts computed in well under a quarter of a second.
+Because folders use WordPress's own taxonomy tables, they stay fast as your library grows. Measured on a library of 10,000 files in 54 folders (WordPress 7.2, PHP 8.2, MySQL 8.4): opening a folder in the media grid took about 20 ms, the quick filters 15-400 ms depending on which one, and the sidebar's folder counts about 0.3 seconds, cached for two minutes after that.
 
 = 👩‍💻 For Developers =
 
