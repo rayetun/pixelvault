@@ -1,0 +1,20 @@
+# Line endings.
+#
+# core.autocrlf checks text files out as CRLF on Windows. That is fine for most
+# of the repo, but the blueprint is *generated* from the files below and then
+# committed, so a CRLF checkout would make tools/build-blueprint.py produce a
+# byte-different blueprint on a different machine. Pin the inputs and the
+# output to LF so the build is reproducible.
+tools/preview-seed/*.php          text eol=lf
+tools/preview-seed/*.json         text eol=lf
+tools/build-blueprint.py          text eol=lf
+.wordpress-org/blueprints/*.json  text eol=lf
+
+# Binary assets: never converted, never diffed as text.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.zip    binary
+*.woff   binary
+*.woff2  binary
