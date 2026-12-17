@@ -15,5 +15,11 @@ package-lock.json
 pixelvault.zip
 *.zip
 
+# Raw screen captures for the listing screenshots: capture.js writes them
+# here, design/screenshots.html lays them out, and only the rendered
+# .wordpress-org/screenshot-N.png is committed.
+screenshots/
+
 # Internal planning — kept local only, never pushed to the public repo
 PIXELVAULT-PRO-PLAN.md
+PIXELVAULT-ROADMAP.md

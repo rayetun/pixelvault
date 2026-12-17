@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Listing screenshots</title>
+<style>
+	/*
+	 * WordPress.org listing screenshots, all designed at one size and rendered
+	 * one per hash: screenshots.html#1, #2 ...
+	 *
+	 *   node render.js "design/screenshots.html#1" .wordpress-org/screenshot-1.png 1600 1000 1
+	 *
+	 * Copy this into the plugin's repo as design/screenshots.html. Then:
+	 *   1. Set the colour tokens to the plugin's banner colours.
+	 *   2. Put the banner's fonts in design/fonts/ (local files, never a CDN).
+	 *   3. Point SRC at the raw captures from capture.js, and set SCALE to the
+	 *      deviceScaleFactor they were taken at.
+	 *   4. Write one SHOTS entry per screenshot, in the readme's caption order.
+	 *
+	 * Wide screens get the words above and a window that runs off the bottom
+	 * edge. Tall screens and phones get the words on the left.
+	 */
+	@font-face {
+		font-family: "Display";
+		src: url("fonts/Display.woff2") format("woff2");
+		font-weight: 100 900;
+	}
+
+	@font-face {
+		font-family: "Text";
+		src: url("fonts/Text.woff2") format("woff2");
+		font-weight: 100 900;
+	}
+
+	:root {
+		/* The banner's palette: its indigo-violet field and the folder-chip
+		   swatches along the top of it. Backgrounds take turns between these. */
+		--deep: #221a5e;   /* dark background (body.dark) */
+		--ink: #171244;    /* text on light backgrounds */
+		--soft: #eceefe;   /* default light background — the brand wash */
+		--alt1: #e4defc;   /* violet wash */
+		--alt2: #dfeefb;   /* the banner's blue chip, as a wash */
+		--alt3: #e6e9f6;   /* a cooler grey-indigo */
+		--alt4: #3b32a8;   /* a second dark, for "dark: true, bg: 'alt4'" */
+		--on-dark: #c3bdf6; /* the line under the headline on dark */
+		--accent-light: #4f46e5; /* the plugin's own accent, for .hl on light */
+	}
+
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+
+	html, body { width: 1600px; height: 1000px; overflow: hidden; }
+
+	body {
+		position: relative;
+		background: var(--bg, var(--soft));
+		color: var(--fg, var(--ink));
+		font-family: "Text", system-ui, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	body { --accent: var(--accent-light); }
+	body.dark { --bg: var(--deep); --fg: #fff; --sub: var(--on-dark); --accent: var(--on-dark); --shadow: rgba(0, 0, 0, 0.5); }
+
+	/* --------------------------------------------------------------- Words */
+	.words { position: absolute; left: 96px; }
+
+	.words h1 {
+		font-family: "Display", system-ui, sans-serif;
+		font-size: 64px;
+		font-weight: 500;
+		line-height: 1.04;
+		letter-spacing: -0.012em;
+		text-wrap: balance;
+	}
+
+	.words h1 .hl { display: block; color: var(--accent, currentColor); }
+
+	.words p {
+		margin-top: 18px;
+		font-size: 25px;
+		line-height: 1.42;
+		color: var(--sub, var(--ink));
+		opacity: var(--sub-opacity, 0.82);
+		text-wrap: pretty;
+	}
+
+	body.dark .words p { --sub-opacity: 1; }
+
+	.wide .words { top: 78px; width: 1100px; }
+	.wide .words p { max-width: 860px; }
+
+	.split .words { top: 50%; transform: translateY(-50%); width: 500px; }
+
+	/* -------------------------------------------------------------- Window */
+	.win {
+		position: absolute;
+		background: #fff;
+		border-radius: 16px 16px 0 0;
+		overflow: hidden;
+		box-shadow:
+			0 0 0 1px rgba(23, 18, 68, 0.1),
+			0 40px 90px -30px var(--shadow, rgba(23, 18, 68, 0.42));
+	}
+
+	.win__bar {
+		height: 46px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #eef0f7;
+		border-bottom: 1px solid #dde1ee;
+	}
+
+	.win__url {
+		min-width: 380px;
+		padding: 6px 20px;
+		border-radius: 999px;
+		background: #fff;
+		color: #4b5272;
+		font-size: 15px;
+		text-align: center;
+	}
+
+	/* --------------------------------------------------------------- Phone */
+	.phone {
+		position: absolute;
+		padding: 12px;
+		border-radius: 54px;
+		background: #171244;
+		box-shadow:
+			0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+			0 40px 80px -24px var(--shadow, rgba(23, 18, 68, 0.5));
+	}
+
+	.phone .view { border-radius: 42px; }
+
+	/* ---------------------------------------------------------------- View */
+	.view { position: relative; overflow: hidden; background: #fff; }
+	.view img { position: absolute; display: block; max-width: none; }
+
+	/* A piece of the screen laid on top, to show what the window cannot fit. */
+	.card {
+		border-radius: 14px;
+		box-shadow:
+			0 0 0 1px rgba(23, 18, 68, 0.12),
+			0 30px 70px -20px var(--shadow, rgba(23, 18, 68, 0.5));
+	}
+</style>
+</head>
+<body>
+<div class="words"><h1></h1><p></p></div>
+<script>
+	window.__ready = false; // render.js waits for true.
+
+	// Raw captures from capture.js, and the deviceScaleFactor they were taken
+	// at. Every size and crop below is in CSS pixels of the capture.
+	const SRC = '../screenshots/listing/';
+	const SCALE = 2;
+
+	// The address in each window's bar: the author's own domain, never a
+	// made-up one. Paths are only illustrations.
+	const SITE = 'rayetun.com';
+
+	/*
+	 * One entry per screenshot, in the readme's caption order.
+	 *   layout  'wide'  words above, the window full width, running off the bottom.
+	 *           'split' words on the left; place the window, phones and cards yourself.
+	 *   dark    true for the dark background; bg picks another token: 'alt1'...
+	 *   win     { src, url, crop: { x, y, w }, left, top, width, height }  (left/top/width: split only;
+	 *           height: optional, a floating window instead of one that runs off the bottom)
+	 *   phones  [ { src, left, top } ]  a 390px-wide mobile capture, shown at 316px
+	 *   cards   [ { src, crop: { x, y, w, h }, left, top, width } ]  a piece of a screen, lifted out
+	 */
+	const SHOTS = [
+		{ layout: 'wide', dark: true,
+			title: 'Publish a folder.|Visitors browse it.',
+			text: 'The free Document Library block turns any folder into a browsable list on the front end \u2014 folder tree, search, per-file download and a Download-all ZIP.',
+			win: { src: 'fe-library', url: SITE + '/document-library', crop: { x: 0, y: 0 }, height: 470 } },
+
+		{ layout: 'wide', bg: 'soft',
+			title: 'Folders in your Media Library',
+			text: 'Unlimited nested, colour-coded folders beside the grid. Drag files in: nothing moves on disk and no URL ever changes.',
+			win: { src: 'ad-media', url: SITE + '/wp-admin/upload.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'split', bg: 'alt1',
+			title: 'Right-click|a folder',
+			text: 'Rename it, nest a subfolder, recolour it, star it, lock it, download the whole folder as a ZIP, or copy a block shortcode.',
+			win: { src: 'ad-menu-folder', url: SITE + '/wp-admin/upload.php', crop: { x: 0, y: 0, w: 780 }, left: 636, top: 118, width: 880, height: 764 } },
+
+		{ layout: 'split', dark: true, bg: 'alt4',
+			title: 'Right-click|a file',
+			text: 'File it into any folder \u2014 or ask where it is used, and PixelVault lists every post and page that references it.',
+			win: { src: 'ad-menu-file', url: SITE + '/wp-admin/upload.php', crop: { x: 0, y: 0, w: 1010 }, left: 636, top: 118, width: 880, height: 764 } },
+
+		{ layout: 'wide', bg: 'alt2',
+			title: 'Quick Filters',
+			text: 'Jump straight to the images missing alt text, the files nothing links to, recent uploads, or your largest files.',
+			win: { src: 'ad-filters', url: SITE + '/wp-admin/upload.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', bg: 'soft',
+			title: 'Fix every missing alt text|from one screen',
+			text: 'The bulk editor puts each image beside its own field, so a library-wide accessibility pass takes minutes instead of an afternoon.',
+			win: { src: 'ad-alt', url: SITE + '/wp-admin/upload.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', dark: true,
+			title: 'The same tree over|Posts and Pages',
+			text: 'A folder sidebar, a Folders column and instant filtering on the post list screens, so a campaign\u2019s writing sits beside the images it uses.',
+			win: { src: 'ad-posts', url: SITE + '/wp-admin/edit.php', crop: { x: 0, y: 0 }, height: 740 } },
+
+		{ layout: 'wide', bg: 'alt1',
+			title: 'The same folder, as a gallery',
+			text: 'The free Gallery block lays one folder out in a responsive grid with a lightbox. Add a file to the folder and the gallery follows.',
+			win: { src: 'fe-gallery', url: SITE + '/gallery', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', bg: 'soft',
+			title: 'Every feature, one switch each',
+			text: 'The dashboard counts what is in your library and lets you turn each part of the plugin on or off.',
+			win: { src: 'ad-dash', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', bg: 'alt3',
+			title: 'Storage Analytics',
+			text: 'What the library weighs, broken down by file type, with your ten largest files listed by name.',
+			win: { src: 'ad-analytics', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', dark: true,
+			title: 'Tools',
+			text: 'Copy block shortcodes, export and re-import the folder tree as JSON, and save a structure as a reusable template.',
+			win: { src: 'ad-tools', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 } } },
+
+		{ layout: 'wide', bg: 'soft',
+			title: 'Media Replace',
+			text: 'Swap a file in place. The URL and the attachment ID stay the same, so nothing already published breaks.',
+			win: { src: 'ad-replace', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 }, height: 452 } },
+
+		{ layout: 'wide', bg: 'alt2',
+			title: 'Folder Permissions',
+			text: 'Choose which roles can create, rename and delete folders. Administrators always keep full access.',
+			win: { src: 'ad-permissions', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 }, height: 480 } },
+
+		{ layout: 'wide', bg: 'alt1',
+			title: 'Content Folders',
+			text: 'Turn the same folder tree on for Posts and Pages \u2014 one switch each, and the sidebar appears on their list screens.',
+			win: { src: 'ad-content', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 }, height: 430 } },
+
+		{ layout: 'wide', dark: true, bg: 'alt4',
+			title: 'Settings that stay out of the way',
+			text: 'Auto-assign new uploads to the open folder, show file counts, pick a default sort \u2014 and decide what happens to your data on uninstall.',
+			win: { src: 'ad-general', url: SITE + '/wp-admin/admin.php', crop: { x: 0, y: 0 }, height: 604 } },
+	];
+
+	// A view of a capture: the crop's left and top edge, scaled to fill width.
+	function view( RAW, src, crop, width, height ) {
+		const [ rw, rh ] = RAW[ src ];
+		const cw = crop.w || rw - crop.x;
+		const k = width / cw;
+		const el = document.createElement( 'div' );
+		el.className = 'view';
+		el.style.width = width + 'px';
+		el.style.height = ( height || Math.round( ( rh - crop.y ) * k ) ) + 'px';
+		const img = document.createElement( 'img' );
+		img.src = SRC + src + '.png';
+		img.alt = '';
+		img.style.width = rw * k + 'px';
+		img.style.left = -crop.x * k + 'px';
+		img.style.top = -crop.y * k + 'px';
+		el.appendChild( img );
+		return el;
+	}
+
+	// The size of each capture, read from the file, in CSS pixels.
+	function sizes( shot ) {
+		const srcs = new Set( [ shot.win && shot.win.src, ...( shot.phones || [] ).map( ( p ) => p.src ), ...( shot.cards || [] ).map( ( c ) => c.src ) ].filter( Boolean ) );
+		return Promise.all( [ ...srcs ].map( ( src ) => new Promise( ( resolve ) => {
+			const img = new Image();
+			img.onload = () => resolve( [ src, [ img.naturalWidth / SCALE, img.naturalHeight / SCALE ] ] );
+			img.onerror = () => { console.error( 'missing capture', SRC + src + '.png' ); resolve( [ src, [ 1440, 1000 ] ] ); };
+			img.src = SRC + src + '.png';
+		} ) ) ).then( Object.fromEntries );
+	}
+
+	( async () => {
+		const n = Math.max( 1, Math.min( SHOTS.length, parseInt( location.hash.slice( 1 ), 10 ) || 1 ) );
+		const shot = SHOTS[ n - 1 ];
+		document.body.classList.add( shot.layout );
+		if ( shot.dark ) document.body.classList.add( 'dark' );
+		if ( shot.bg ) document.body.style.setProperty( '--bg', `var(--${ shot.bg })` );
+		// A "|" in a title starts an accent-coloured second line (style .hl).
+		const [ line1, line2 ] = shot.title.split( '|' );
+		const h1 = document.querySelector( '.words h1' );
+		h1.textContent = line1;
+		if ( line2 ) {
+			const hl = document.createElement( 'span' );
+			hl.className = 'hl';
+			hl.textContent = line2;
+			h1.appendChild( hl );
+		}
+		document.querySelector( '.words p' ).textContent = shot.text;
+
+		// The window's top depends on how tall the words set, so wait for the fonts.
+		const [ RAW ] = await Promise.all( [ sizes( shot ), document.fonts.ready ] );
+
+		if ( shot.win ) {
+			const w = shot.win;
+			const wide = shot.layout === 'wide';
+			const left = wide ? 96 : w.left;
+			const words = document.querySelector( '.words' ).getBoundingClientRect();
+			const top = wide ? Math.max( 262, Math.round( words.bottom + 34 ) ) : w.top;
+			const width = wide ? 1408 : w.width;
+			const win = document.createElement( 'div' );
+			win.className = 'win';
+			Object.assign( win.style, { left: left + 'px', top: top + 'px', width: width + 'px' } );
+			win.innerHTML = '<div class="win__bar"><span class="win__url"></span></div>';
+			win.querySelector( '.win__url' ).textContent = w.url;
+			// Tall enough to run off the bottom edge, unless a height is given:
+			// then the window floats, with all four corners rounded.
+			if ( w.height ) win.style.borderRadius = '16px';
+			win.appendChild( view( RAW, w.src, w.crop, width, w.height || 1000 - top - 46 + 40 ) );
+			document.body.appendChild( win );
+		}
+
+		( shot.cards || [] ).forEach( ( c ) => {
+			const k = c.width / c.crop.w;
+			const card = view( RAW, c.src, c.crop, c.width, Math.round( c.crop.h * k ) );
+			card.classList.add( 'card' );
+			Object.assign( card.style, { position: 'absolute', left: c.left + 'px', top: c.top + 'px' } );
+			document.body.appendChild( card );
+		} );
+
+		( shot.phones || [] ).forEach( ( p ) => {
+			const phone = document.createElement( 'div' );
+			phone.className = 'phone';
+			Object.assign( phone.style, { left: p.left + 'px', top: p.top + 'px' } );
+			phone.appendChild( view( RAW, p.src, { x: 0, y: 0 }, 316, 684 ) );
+			document.body.appendChild( phone );
+		} );
+
+		await Promise.all( [ ...document.images ].map( ( i ) => i.decode().catch( () => {} ) ) );
+		window.__ready = true;
+	} )();
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+{
+	"base": "https://pixelvault.rayetun.com",
+	"out": "listing",
+	"playground": "http://127.0.0.1:8767/go",
+	"eager": true,
+	"init": "window.__blk=function(id,pad){var s=document.getElementById(id);if(!s)return null;var e=s.querySelector('.pvd-win__body')||s;var r=e.getBoundingClientRect(),p=pad||0;return {x:Math.max(0,r.x-p),y:Math.max(0,r.y+scrollY-p),width:Math.min(innerWidth,r.width+2*p),height:r.height+2*p};};(function(){var sel=['.rayetun-mn-procard','.mn-cf-pro-label','.mn-cf-grid.is-locked','.mn-cf-pro-cta','.rayetun-mn-smart-row.is-pro','.rayetun-mn-badge--pro'];var hide=function(){[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).forEach(function(b){if(/upgrade/i.test(b.textContent))b.style.display='none';});sel.forEach(function(s){[].slice.call(document.querySelectorAll(s)).forEach(function(e){e.style.display='none';});});[].slice.call(document.querySelectorAll('.mn-cf-card.is-locked')).forEach(function(e){var g=e.closest('.mn-cf-grid');if(g)g.style.display='none';});};hide();setInterval(hide,400);})();",
+	"jobs": [
+		{
+			"name": "fe-library",
+			"url": "/",
+			"w": 1440,
+			"h": 1400,
+			"scale": 2,
+			"settle": 2500,
+			"clipEval": "window.__blk('library',0)"
+		},
+		{
+			"name": "fe-gallery",
+			"url": "/",
+			"w": 1440,
+			"h": 1400,
+			"scale": 2,
+			"settle": 2500,
+			"clipEval": "window.__blk('gallery',0)"
+		},
+		{
+			"name": "ad-media",
+			"url": "/wp-admin/upload.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1050,
+			"scale": 2,
+			"settle": 2500,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "1",
+					"sleep": 1500
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				}
+			]
+		},
+		{
+			"name": "ad-menu-folder",
+			"url": "/wp-admin/upload.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1050,
+			"scale": 2,
+			"settle": 1200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "1",
+					"sleep": 1500
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "var r=[].slice.call(document.querySelectorAll('.rayetun-mn-row')).filter(function(x){return /Brand Assets/.test(x.textContent);})[0];if(r){var b=r.querySelector('.rayetun-mn-row-actions-btn');if(b)b.click();}",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-menu-file",
+			"url": "/wp-admin/upload.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1050,
+			"scale": 2,
+			"settle": 1200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "1",
+					"sleep": 1500
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "var t=document.querySelectorAll('.attachments .attachment')[2]||document.querySelector('.attachments .attachment');if(t){var r=t.getBoundingClientRect();t.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:Math.round(r.left+r.width/2),clientY:Math.round(r.top+r.height/2)}));}",
+					"sleep": 1600
+				}
+			],
+			"wait": ".attachments .attachment"
+		},
+		{
+			"name": "ad-filters",
+			"url": "/wp-admin/upload.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1050,
+			"scale": 2,
+			"settle": 1500,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var h=document.querySelector('.rayetun-mn-smart-heading');if(h&&!h.classList.contains('is-open'))h.click();",
+					"sleep": 1200
+				}
+			]
+		},
+		{
+			"name": "ad-posts",
+			"url": "/wp-admin/edit.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "1",
+					"sleep": 1500
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				},
+				{
+					"eval": "document.querySelectorAll('.rayetun-mn-toggle:not(.is-leaf):not(.is-open)').forEach(function(t){t.click();})",
+					"sleep": 900
+				}
+			]
+		},
+		{
+			"name": "ad-dash",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 3200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}"
+		},
+		{
+			"name": "ad-analytics",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='analytics';})[0];if(n)n.click();",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-tools",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='tools';})[0];if(n)n.click();",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-replace",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='replace';})[0];if(n)n.click();",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-permissions",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='permissions';})[0];if(n)n.click();",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-content",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='content_folders';})[0];if(n)n.click();",
+					"sleep": 1600
+				}
+			]
+		},
+		{
+			"name": "ad-general",
+			"url": "/wp-admin/admin.php?page=rayetun-medianest",
+			"pg": true,
+			"w": 1440,
+			"h": 1000,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "var n=[].slice.call(document.querySelectorAll('.rayetun-mn-nav-item')).filter(function(b){return b.getAttribute('data-tab')==='general';})[0];if(n)n.click();",
+					"sleep": 1400
+				}
+			]
+		},
+		{
+			"name": "ad-alt",
+			"url": "/wp-admin/upload.php",
+			"pg": true,
+			"w": 1440,
+			"h": 1050,
+			"scale": 2,
+			"settle": 2200,
+			"css": "#adminmenumain{display:none!important}#wpcontent,#wpfooter{margin-left:0!important}#wpfooter{display:none!important}.rayetun-mn-row-actions{opacity:1!important;visibility:visible!important}",
+			"steps": [
+				{
+					"eval": "1",
+					"sleep": 1500
+				},
+				{
+					"eval": "var h=document.querySelector('.rayetun-mn-smart-heading');if(h&&!h.classList.contains('is-open'))h.click();",
+					"sleep": 1200
+				},
+				{
+					"eval": "var r=[].slice.call(document.querySelectorAll('.rayetun-mn-smart-row')).filter(function(x){return /Missing Alt Text/i.test(x.textContent);})[0];if(r)r.click();",
+					"sleep": 1800
+				},
+				{
+					"eval": "var b=document.querySelector('.rayetun-mn-smart-action-btn');if(b)b.click();",
+					"sleep": 2400
+				}
+			]
+		}
+	],
+	"playgroundDirect": true
+}

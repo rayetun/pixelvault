@@ -36,5 +36,16 @@ bin
 # Developer docs — kept on GitHub for add-on authors, not shipped to end users
 HOOKS.md
 
+# Internal planning docs — local only, never shipped (also gitignored)
+PIXELVAULT-PRO-PLAN.md
+PIXELVAULT-ROADMAP.md
+
 # Distribution artifacts
 pixelvault.zip
+
+# Demo-site builder and design sources — never shipped to WordPress.org.
+# /tools holds the demo plugin that runs on pixelvault.rayetun.com;
+# /design holds the prototype and the artwork generators.
+tools
+design
+screenshots
